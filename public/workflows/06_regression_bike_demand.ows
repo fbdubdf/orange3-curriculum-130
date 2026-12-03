@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="공공자전거 수요 예측 회귀 모델 비교" description="">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="파일 (공공자전거 수요)" position="(110, 260)" />
+		<node id="1" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="회귀선 산점도 탐색" position="(330, 100)" />
+		<node id="2" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="선형회귀 모델" position="(330, 230)" />
+		<node id="3" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="랜덤포레스트 회귀" position="(330, 350)" />
+		<node id="4" name="kNN" qualified_name="Orange.widgets.model.owknn.OWKNNLearner" project_name="Orange3" version="" title="kNN 회귀" position="(330, 470)" />
+		<node id="5" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="회귀계수 확인 (Coefficients)" position="(570, 180)" />
+		<node id="6" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="회귀 평가지표 (RMSE·R²)" position="(580, 350)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="2" sink_node_id="5" source_channel="Coefficients" sink_channel="Data" enabled="true" source_channel_id="coefficients" sink_channel_id="data" />
+		<link id="3" source_node_id="0" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="4" source_node_id="2" sink_node_id="6" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="5" source_node_id="3" sink_node_id="6" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="6" source_node_id="4" sink_node_id="6" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(90, 25, 560, 50)" font-family="Malgun Gothic" font-size="11">[12데과03-02] 통계적 선형회귀 계수 해석과 기계학습 회귀 모델 성능(RMSE, MAE, R²) 비교</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVRQYAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZQojB5v
+cmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNw
+YXRolIxjQzovVXNlcnMvVVNFUi8uZ2VtaW5pL2FudGlncmF2aXR5L3NjcmF0Y2gvb3JhbmdlMy1l
+ZHUtMTMwL3B1YmxpYy9kYXRhc2V0cy8wNl9wdWJsaWNfYmlrZV9kZW1hbmQudGFilIwGcHJlZml4
+lE6MB3JlbHBhdGiUTowFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViaAYpgZR9
+lChoCYxiQzovVXNlcnMvVVNFUi8uZ2VtaW5pL2FudGlncmF2aXR5L3NjcmF0Y2gvb3JhbmdlMy1l
+ZHUtMTMwL3B1YmxpYy9kYXRhc2V0cy8wNV9kaWdpdGFsX2hhYml0X2VkYS50YWKUaAtOaAxOaA1o
+DmgPaA5oEE51YmgGKYGUfZQoaAmMY0M6L1VzZXJzL1VTRVIvLmdlbWluaS9hbnRpZ3Jhdml0eS9z
+Y3JhdGNoL29yYW5nZTMtZWR1LTEzMC9wdWJsaWMvZGF0YXNldHMvMDRfc3R1ZGVudF9oZWFsdGhf
+cmF3LnRhYpRoC05oDE5oDWgOaA9oDmgQTnViaAYpgZR9lChoCYxfQzovVXNlcnMvVVNFUi8uZ2Vt
+aW5pL2FudGlncmF2aXR5L3NjcmF0Y2gvb3JhbmdlMy1lZHUtMTMwL3B1YmxpYy9kYXRhc2V0cy8w
+M19kaXN0cmljdF9lbnZfQi50YWKUaAtOaAxOaA1oDmgPaA5oEE51YmgGKYGUfZQoaAmMXEM6L1Vz
+ZXJzL1VTRVIvLmdlbWluaS9hbnRpZ3Jhdml0eS9zY3JhdGNoL29yYW5nZTMtZWR1LTEzMC9wdWJs
+aWMvZGF0YXNldHMvMDJfYWlyX3F1YWxpdHkudGFilGgLTmgMTmgNaA5oD2gOaBBOdWJoBimBlH2U
+KGgJjF1DOi9Vc2Vycy9VU0VSLy5nZW1pbmkvYW50aWdyYXZpdHkvc2NyYXRjaC9vcmFuZ2UzLWVk
+dS0xMzAvcHVibGljL2RhdGFzZXRzLzAxX3NjaG9vbF9sdW5jaC50YWKUaAtOaAxOaA1oDmgPaA5o
+EE51YmgGKYGUfZQoaAmMXEM6L1VzZXJzL1VTRVIvLmdlbWluaS9hbnRpZ3Jhdml0eS9zY3JhdGNo
+L29yYW5nZTMtZWR1LTEzMC9wdWJsaWMvZGF0YXNldHMvc2Nob29sX2lyaXNfa28udGFilGgLTmgM
+TmgNaA5oD2gOaBBOdWJoBimBlH2UKGgJjBsvdG1wL3RtcDJfYXhidjFsL215ZGF0YS5jc3aUaAuM
+B2Jhc2VkaXKUaAyMCm15ZGF0YS5jc3aUaA1oDmgPaA5oEE51YmWMC3JlY2VudF91cmxzlF2UjBNz
+YXZlZFdpZGdldEdlb21ldHJ5lE6MC3NoZWV0X25hbWVzlH2UjAZzb3VyY2WUSwCMA3VybJRoDowN
+ZG9tYWluX2VkaXRvcpR9lIwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9y
+YW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCXZhcmlh
+Ymxlc5RdlGgvfZRoO12UKF2UKIwL6riw7JioKOKEgymUjBRPcmFuZ2UuZGF0YS52YXJpYWJsZZSM
+EkNvbnRpbnVvdXNWYXJpYWJsZZSTlEsAaA6IZV2UKIwJ7Iq164+EKCUplGhDSwBoDohlXZQojAvt
+ko3sho0obS9zKZRoQ0sAaA6IZV2UKIwQ7J287IKs65+JKE1KL20yKZRoQ0sAaA6IZV2UKIwX7Iuc
+6rCE64u564yA7Jes65+JKOuMgCmUaENLAWgOiGVlc2gxSwF1jAphdHRyaWJ1dGVzlChoQEsChpRo
+RUsChpRoR0sChpRoSUsChpR0lIwFbWV0YXOUKYwKY2xhc3NfdmFyc5RoS0sChpSFlIwSbW9kaWZp
+ZWRfdmFyaWFibGVzlF2UdWJhdS4=
+</properties>
+		<properties node_id="1" format="pickle">gASVnQMAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
+bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
+ZW9tZXRyeZRDQgHZ0MsAAwAA///4f/////gAAAAAAAAECP//+IAAAAAX/////wAABAcAAAABAgAA
+AAeA///4gAAAABf/////AAAEB5SMCXNlbGVjdGlvbpROjBF0b29sdGlwX3Nob3dzX2FsbJSIjA92
+aXN1YWxfc2V0dGluZ3OUfZSMBWdyYXBolH2UKIwLYWxwaGFfdmFsdWWUS4CMDWNsYXNzX2RlbnNp
+dHmUiIwRaml0dGVyX2NvbnRpbnVvdXOUiYwLaml0dGVyX3NpemWUSwCME2xhYmVsX29ubHlfc2Vs
+ZWN0ZWSUiYwWb3J0aG9ub3JtYWxfcmVncmVzc2lvbpSJjAtwb2ludF93aWR0aJRLCowMc2hvd19l
+bGxpcHNllImMCXNob3dfZ3JpZJSJjAtzaG93X2xlZ2VuZJSIjA1zaG93X3JlZ19saW5llIh1jAtf
+X3ZlcnNpb25fX5RLBYwQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdz
+lIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwKYXR0cl9jb2xvcpSMEOydvOyCrOufiShN
+Si9tMimUS2aGlIwKYXR0cl9sYWJlbJROSv7///+GlIwKYXR0cl9zaGFwZZROSv7///+GlIwJYXR0
+cl9zaXpllE5K/v///4aUjAZhdHRyX3iUjAvquLDsmKgo4oSDKZRLZoaUjAxhdHRyX3hfbG93ZXKU
+Tkr+////hpSMDGF0dHJfeF91cHBlcpROSv7///+GlIwGYXR0cl95lIwX7Iuc6rCE64u564yA7Jes
+65+JKOuMgCmUS2aGlIwMYXR0cl95X2xvd2VylE5K/v///4aUjAxhdHRyX3lfdXBwZXKUTkr+////
+hpRoDH2UaBlLBXWMCmF0dHJpYnV0ZXOUfZQojAvquLDsmKgo4oSDKZRLAowJ7Iq164+EKCUplEsC
+jAvtko3sho0obS9zKZRLAowQ7J287IKs65+JKE1KL20yKZRLAowX7Iuc6rCE64u564yA7Jes65+J
+KOuMgCmUSwJ1jAVtZXRhc5R9lHViYXUu
+</properties>
+		<properties node_id="2" format="literal">{'alpha_index': 0, 'auto_apply': True, 'autosend': True, 'controlAreaVisible': True, 'fit_intercept': True, 'l2_ratio': 0.5, 'learner_name': '', 'reg_type': 0, 'ridge': False, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="3" format="literal">{'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'index_output': 0, 'learner_name': '', 'max_depth': 3, 'max_features': 5, 'min_samples_split': 5, 'n_estimators': 10, 'savedWidgetGeometry': None, 'use_max_depth': False, 'use_max_features': False, 'use_min_samples_split': True, 'use_random_state': False, '__version__': 1}</properties>
+		<properties node_id="4" format="literal">{'auto_apply': True, 'controlAreaVisible': True, 'learner_name': '', 'metric_index': 0, 'n_neighbors': 5, 'savedWidgetGeometry': None, 'weight_index': 0, '__version__': 1}</properties>
+		<properties node_id="5" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+		<properties node_id="6" format="pickle">gASVdAMAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
+bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsCjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
+bmeUSwCMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
+eZROjBJzaHVmZmxlX3N0cmF0aWZpZWSUiIwIdXNlX3JvcGWUiYwLc2NvcmVfdGFibGWUfZSMEHNo
+b3dfc2NvcmVfaGludHOUfZQojAZNb2RlbF+UiIwGVHJhaW5flImMBVRlc3RflImMAkNBlIiMF1By
+ZWNpc2lvblJlY2FsbEZTdXBwb3J0lIiMC1RhcmdldFNjb3JllIiMCVByZWNpc2lvbpSIjAZSZWNh
+bGyUiIwCRjGUiIwDQVVDlIiMB0xvZ0xvc3OUiYwLU3BlY2lmaWNpdHmUiYwXTWF0dGhld3NDb3Jy
+Q29lZmZpY2llbnSUiIwDTVNFlIiMBFJNU0WUiIwDTUFFlIiMBE1BUEWUiIwFU01BUEWUiIwCUjKU
+iIwGQ1ZSTVNFlImMD0NsdXN0ZXJpbmdTY29yZZSIjApTaWxob3VldHRllIiMF0FkanVzdGVkTXV0
+dWFsSW5mb1Njb3JllIh1c4wLX192ZXJzaW9uX1+USwSMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9y
+YW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMD2NsYXNz
+X3NlbGVjdGlvbpSMIShOb25lLCBzaG93IGF2ZXJhZ2Ugb3ZlciBjbGFzc2VzKZRK/////4aUjAxm
+b2xkX2ZlYXR1cmWUTkr+////hpSMFWZvbGRfZmVhdHVyZV9zZWxlY3RlZJSJSv7///+GlGgMfZRo
+J0sEdYwKYXR0cmlidXRlc5QojAvquLDsmKgo4oSDKZRLAoaUjAnsirXrj4QoJSmUSwKGlIwL7ZKN
+7IaNKG0vcymUSwKGlIwQ7J287IKs65+JKE1KL20yKZRLAoaUdJSMBW1ldGFzlCmMCmNsYXNzX3Zh
+cnOUjBfsi5zqsITri7nrjIDsl6zrn4ko64yAKZRLAoaUhZR1YmF1Lg==
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

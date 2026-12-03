@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="학교매점 장바구니 연관규칙 마이닝" description="">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="파일 (매점 구매이력)" position="(120, 240)" />
+		<node id="1" name="Frequent Itemsets" qualified_name="orangecontrib.associate.widgets.owitemsets.OWItemsets" project_name="Orange3-Associate" version="" title="빈발 항목집합 탐색" position="(370, 160)" />
+		<node id="2" name="Association Rules" qualified_name="orangecontrib.associate.widgets.owassociate.OWAssociate" project_name="Orange3-Associate" version="" title="연관규칙 (지지도·신뢰도·향상도)" position="(370, 320)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(90, 45, 500, 50)" font-family="Malgun Gothic" font-size="11">[12데과03-04] 품목 간 동시 구매 빈도와 연관규칙(Support, Confidence, Lift) 해석</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVPAcAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZQojB5v
+cmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNw
+YXRolIxkQzovVXNlcnMvVVNFUi8uZ2VtaW5pL2FudGlncmF2aXR5L3NjcmF0Y2gvb3JhbmdlMy1l
+ZHUtMTMwL3B1YmxpYy9kYXRhc2V0cy8wN19zY2hvb2xfc3RvcmVfYmFza2V0LnRhYpSMBnByZWZp
+eJROjAdyZWxwYXRolE6MBXRpdGxllIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YmgGKYGU
+fZQoaAmMY0M6L1VzZXJzL1VTRVIvLmdlbWluaS9hbnRpZ3Jhdml0eS9zY3JhdGNoL29yYW5nZTMt
+ZWR1LTEzMC9wdWJsaWMvZGF0YXNldHMvMDZfcHVibGljX2Jpa2VfZGVtYW5kLnRhYpRoC05oDE5o
+DWgOaA9oDmgQTnViaAYpgZR9lChoCYxiQzovVXNlcnMvVVNFUi8uZ2VtaW5pL2FudGlncmF2aXR5
+L3NjcmF0Y2gvb3JhbmdlMy1lZHUtMTMwL3B1YmxpYy9kYXRhc2V0cy8wNV9kaWdpdGFsX2hhYml0
+X2VkYS50YWKUaAtOaAxOaA1oDmgPaA5oEE51YmgGKYGUfZQoaAmMY0M6L1VzZXJzL1VTRVIvLmdl
+bWluaS9hbnRpZ3Jhdml0eS9zY3JhdGNoL29yYW5nZTMtZWR1LTEzMC9wdWJsaWMvZGF0YXNldHMv
+MDRfc3R1ZGVudF9oZWFsdGhfcmF3LnRhYpRoC05oDE5oDWgOaA9oDmgQTnViaAYpgZR9lChoCYxf
+QzovVXNlcnMvVVNFUi8uZ2VtaW5pL2FudGlncmF2aXR5L3NjcmF0Y2gvb3JhbmdlMy1lZHUtMTMw
+L3B1YmxpYy9kYXRhc2V0cy8wM19kaXN0cmljdF9lbnZfQi50YWKUaAtOaAxOaA1oDmgPaA5oEE51
+YmgGKYGUfZQoaAmMXEM6L1VzZXJzL1VTRVIvLmdlbWluaS9hbnRpZ3Jhdml0eS9zY3JhdGNoL29y
+YW5nZTMtZWR1LTEzMC9wdWJsaWMvZGF0YXNldHMvMDJfYWlyX3F1YWxpdHkudGFilGgLTmgMTmgN
+aA5oD2gOaBBOdWJoBimBlH2UKGgJjF1DOi9Vc2Vycy9VU0VSLy5nZW1pbmkvYW50aWdyYXZpdHkv
+c2NyYXRjaC9vcmFuZ2UzLWVkdS0xMzAvcHVibGljL2RhdGFzZXRzLzAxX3NjaG9vbF9sdW5jaC50
+YWKUaAtOaAxOaA1oDmgPaA5oEE51YmgGKYGUfZQoaAmMXEM6L1VzZXJzL1VTRVIvLmdlbWluaS9h
+bnRpZ3Jhdml0eS9zY3JhdGNoL29yYW5nZTMtZWR1LTEzMC9wdWJsaWMvZGF0YXNldHMvc2Nob29s
+X2lyaXNfa28udGFilGgLTmgMTmgNaA5oD2gOaBBOdWJoBimBlH2UKGgJjBsvdG1wL3RtcDJfYXhi
+djFsL215ZGF0YS5jc3aUaAuMB2Jhc2VkaXKUaAyMCm15ZGF0YS5jc3aUaA1oDmgPaA5oEE51YmWM
+C3JlY2VudF91cmxzlF2UjBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MC3NoZWV0X25hbWVzlH2UjAZz
+b3VyY2WUSwCMA3VybJRoDowNZG9tYWluX2VkaXRvcpR9lIwLX192ZXJzaW9uX1+USwGMEGNvbnRl
+eHRfc2V0dGluZ3OUXZSMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiM
+BnZhbHVlc5R9lCiMCXZhcmlhYmxlc5RdlGgyfZRoPl2UKF2UKIwJ7Z2w7Jqw7JyglIwUT3Jhbmdl
+LmRhdGEudmFyaWFibGWUjBBEaXNjcmV0ZVZhcmlhYmxllJOUSwCMBuq1rOunpJSJZV2UKIwM7LSI
+7L2U7Jqw7JyglGhGSwCMBuq1rOunpJSJZV2UKIwM7IOM65Oc7JyE7LmYlGhGSwCMBuq1rOunpJSJ
+ZV2UKIwM7IK86rCB6rmA67CllGhGSwCMBuq1rOunpJSJZV2UKIwJ7Lu1652866m0lGhGSwCMBuq1
+rOunpJSJZV2UKIwM6rO87J287KO87IqklGhGSwCMBuq1rOunpJSJZV2UKIwM6rKs6rO866WY67CU
+lGhGSwCMBuq1rOunpJSJZWVzaDRLAXWMCmF0dHJpYnV0ZXOUKGhDXZRoR2GGlGhJXZRoSmGGlGhM
+XZRoTWGGlGhPXZRoUGGGlGhSXZRoU2GGlGhVXZRoVmGGlGhYXZRoWWGGlHSUjAVtZXRhc5QpjApj
+bGFzc192YXJzlCmMEm1vZGlmaWVkX3ZhcmlhYmxlc5RdlHViYXUu
+</properties>
+		<properties node_id="1" format="literal">{'autoFind': False, 'autoSend': True, 'controlAreaVisible': True, 'filterKeywords': '', 'filterMaxItems': 10000, 'filterMinItems': 1, 'filterSearch': True, 'maxItemsets': 10000, 'minSupport': 10, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="2" format="literal">{'autoFind': True, 'autoSend': True, 'classify': False, 'controlAreaVisible': True, 'filterAntecedentMax': 1000, 'filterAntecedentMin': 1, 'filterConsequentMax': 1000, 'filterConsequentMin': 1, 'filterKeywordsAntecedent': '', 'filterKeywordsConsequent': '', 'filterSearch': True, 'maxRules': 10000, 'minConfidence': 50, 'minSupport': 10, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="붓꽃 데이터 탐색적 분석 및 의사결정나무 지도학습" description="2022 개정 교육과정 정보·인공지능 기초·데이터 과학 대표 실습 워크플로">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="파일 (붓꽃 데이터)" position="(110, 240)" />
+		<node id="1" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="데이터 테이블" position="(310, 110)" />
+		<node id="2" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="산점도 (탐색적 분석)" position="(310, 250)" />
+		<node id="3" name="Tree" qualified_name="Orange.widgets.model.owtree.OWTreeLearner" project_name="Orange3" version="" title="의사결정나무 (모델)" position="(310, 410)" />
+		<node id="4" name="Tree Viewer" qualified_name="Orange.widgets.visualize.owtreeviewer.OWTreeGraph" project_name="Orange3" version="" title="나무 시각화 (규칙 해석)" position="(540, 350)" />
+		<node id="5" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="교차검증 성능평가" position="(540, 500)" />
+		<node id="6" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="혼동행렬 (오분류 확인)" position="(760, 500)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="3" source_node_id="3" sink_node_id="4" source_channel="Model" sink_channel="Tree" enabled="true" source_channel_id="model" sink_channel_id="tree" />
+		<link id="4" source_node_id="0" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="5" source_node_id="3" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="6" source_node_id="5" sink_node_id="6" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(70, 40, 220, 55)" font-family="Malgun Gothic" font-size="12">① 데이터 준비
+학교 생태정원 붓꽃 관측 데이터(150건)</text>
+		<text id="1" type="text/plain" rect="(260, 20, 230, 55)" font-family="Malgun Gothic" font-size="12">② 탐색적 데이터 분석 (EDA)
+속성 분포와 품종별 군집 경향 확인</text>
+		<text id="2" type="text/plain" rect="(490, 255, 290, 60)" font-family="Malgun Gothic" font-size="12">③ 지도학습 분류 모델링 및 평가
+의사결정나무 분기 규칙 해석 및 교차검증</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV7AMAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZQojB5v
+cmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNw
+YXRolIxcQzovVXNlcnMvVVNFUi8uZ2VtaW5pL2FudGlncmF2aXR5L3NjcmF0Y2gvb3JhbmdlMy1l
+ZHUtMTMwL3B1YmxpYy9kYXRhc2V0cy9zY2hvb2xfaXJpc19rby50YWKUjAZwcmVmaXiUTowHcmVs
+cGF0aJROjAV0aXRsZZSMAJSMBXNoZWV0lGgOjAtmaWxlX2Zvcm1hdJROdWJoBimBlH2UKGgJjBsv
+dG1wL3RtcDJfYXhidjFsL215ZGF0YS5jc3aUaAuMB2Jhc2VkaXKUaAyMCm15ZGF0YS5jc3aUaA1o
+DmgPaA5oEE51YmWMC3JlY2VudF91cmxzlF2UjBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MC3NoZWV0
+X25hbWVzlH2UjAZzb3VyY2WUSwCMA3VybJRoDowNZG9tYWluX2VkaXRvcpR9lIwLX192ZXJzaW9u
+X1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRl
+eHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCXZhcmlhYmxlc5RdlGgdfZRoKV2UKF2UKIwT6r2D67Cb
+7Lmo6ri47J20KGNtKZSMFE9yYW5nZS5kYXRhLnZhcmlhYmxllIwSQ29udGludW91c1ZhcmlhYmxl
+lJOUSwBoDohlXZQojBPqvYPrsJvsuajrhIjruYQoY20plGgxSwBoDohlXZQojBDqvYPsno7quLjs
+nbQoY20plGgxSwBoDohlXZQojBDqvYPsno7rhIjruYQoY20plGgxSwBoDohlXZQojAzrtpPqvYPt
+kojsooWUaC+MEERpc2NyZXRlVmFyaWFibGWUk5RLAYwl7IS47Yag7IKsLCDrsoTsi5zsu6zrn6ws
+IOuyhOyngOuLiOy5tJSJZV2UKIwM6rSA7Lih66qo65GglGgvjA5TdHJpbmdWYXJpYWJsZZSTlEsC
+aA6JZWVzaB9LAXWMCmF0dHJpYnV0ZXOUKGguSwKGlGgzSwKGlGg1SwKGlGg3SwKGlHSUjAVtZXRh
+c5RoPksDhpSFlIwKY2xhc3NfdmFyc5RoOV2UKIwJ7IS47Yag7IKslIwM67KE7Iuc7Lus65+slIwM
+67KE7KeA64uI7Lm0lGWGlIWUjBJtb2RpZmllZF92YXJpYWJsZXOUXZR1YmF1Lg==
+</properties>
+		<properties node_id="1" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+		<properties node_id="2" format="pickle">gASVhgMAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
+bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
+ZW9tZXRyeZRDQgHZ0MsAAwAA///4f/////gAAAAAAAAECP//+IAAAAAX/////wAABAcAAAABAgAA
+AAeA///4gAAAABf/////AAAEB5SMCXNlbGVjdGlvbpROjBF0b29sdGlwX3Nob3dzX2FsbJSIjA92
+aXN1YWxfc2V0dGluZ3OUfZSMBWdyYXBolH2UKIwLYWxwaGFfdmFsdWWUS4CMDWNsYXNzX2RlbnNp
+dHmUiIwRaml0dGVyX2NvbnRpbnVvdXOUiYwLaml0dGVyX3NpemWUSwCME2xhYmVsX29ubHlfc2Vs
+ZWN0ZWSUiYwWb3J0aG9ub3JtYWxfcmVncmVzc2lvbpSJjAtwb2ludF93aWR0aJRLCowMc2hvd19l
+bGxpcHNllImMCXNob3dfZ3JpZJSJjAtzaG93X2xlZ2VuZJSIjA1zaG93X3JlZ19saW5llIh1jAtf
+X3ZlcnNpb25fX5RLBYwQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdz
+lIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwKYXR0cl9jb2xvcpSMDOu2k+q9g+2SiOyi
+hZRLZYaUjAphdHRyX2xhYmVslE5K/v///4aUjAphdHRyX3NoYXBllE5K/v///4aUjAlhdHRyX3Np
+emWUTkr+////hpSMBmF0dHJfeJSMEOq9g+yejuq4uOydtChjbSmUS2aGlIwMYXR0cl94X2xvd2Vy
+lE5K/v///4aUjAxhdHRyX3hfdXBwZXKUTkr+////hpSMBmF0dHJfeZSMEOq9g+yejuuEiOu5hChj
+bSmUS2aGlIwMYXR0cl95X2xvd2VylE5K/v///4aUjAxhdHRyX3lfdXBwZXKUTkr+////hpRoDH2U
+aBlLBXWMCmF0dHJpYnV0ZXOUfZQojBPqvYPrsJvsuajquLjsnbQoY20plEsCjBPqvYPrsJvsuajr
+hIjruYQoY20plEsCaC1LAmg0SwJoJEsBdYwFbWV0YXOUfZSMDOq0gOy4oeuqqOuRoJRLA3N1YmF1
+Lg==
+</properties>
+		<properties node_id="3" format="literal">{'auto_apply': True, 'binary_trees': True, 'controlAreaVisible': True, 'learner_name': '', 'limit_depth': True, 'limit_majority': True, 'limit_min_internal': True, 'limit_min_leaf': True, 'max_depth': 100, 'min_internal': 5, 'min_leaf': 2, 'savedWidgetGeometry': None, 'sufficient_majority': 95, '__version__': 1}</properties>
+		<properties node_id="4" format="pickle">gASVOQYAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBFsaW5lX3dpZHRoX21ldGhvZJRL
+AowObWF4X25vZGVfd2lkdGiUS5aMDm1heF90cmVlX2RlcHRolEsAjBFyZWdyZXNzaW9uX2NvbG9y
+c5RLAIwTc2F2ZWRXaWRnZXRHZW9tZXRyeZROjBFzaG93X2ludGVybWVkaWF0ZZSJjAR6b29tlEsF
+jAtfX3ZlcnNpb25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRp
+bmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwQbm9kZV9sYWJlbHNfaGludJSMAJSM
+EnRhcmdldF9jbGFzc19pbmRleJRLAGgJSwF1jAdjbGFzc2VzlIwST3JhbmdlLmRhdGEuZG9tYWlu
+lIwGRG9tYWlulJOUKYGUfZQojAphdHRyaWJ1dGVzlCiMFE9yYW5nZS5kYXRhLnZhcmlhYmxllIwN
+bWFrZV92YXJpYWJsZZSTlGgdjBJDb250aW51b3VzVmFyaWFibGWUk5ROjBPqvYPrsJvsuajquLjs
+nbQoY20plIeUUpR9lCiMBV9uYW1llGgijA5fY29tcHV0ZV92YWx1ZZROjAt1bmtub3duX3N0cpSP
+lChoFE6MAT+UjAEulEd/+AAAAAAAAIwDbmFulIwBfpSMAk5BlJCMD3NvdXJjZV92YXJpYWJsZZRO
+jAZzcGFyc2WUiWgcfZSMD19tYXhfcm91bmRfZGlmZpRHPnrX8pq8r0iME19udW1iZXJfb2ZfZGVj
+aW1hbHOUSwGMD2FkanVzdF9kZWNpbWFsc5RLAYwLX2Zvcm1hdF9zdHKUjAQlLjFmlHViaB9oIU6M
+E+q9g+uwm+y5qOuEiOu5hChjbSmUh5RSlH2UKGgmaDdoJ05oKGgpaC9OaDCJaBx9lGgyRz561/Ka
+vK9IaDNLAWg0SwFoNYwEJS4xZpR1YmgfaCFOjBDqvYPsno7quLjsnbQoY20plIeUUpR9lChoJmg9
+aCdOaChoKWgvTmgwiWgcfZRoMkc+etfymryvSGgzSwFoNEsBaDWMBCUuMWaUdWJoH2ghTowQ6r2D
+7J6O64SI67mEKGNtKZSHlFKUfZQoaCZoQ2gnTmgoaCloL05oMIloHH2UaDJHPnrX8pq8r0hoM0sB
+aDRLAWg1jAQlLjFmlHVidJSMCmNsYXNzX3ZhcnOUaB8oaB2MEERpc2NyZXRlVmFyaWFibGWUk5RO
+jAzrtpPqvYPtkojsooWUjAnshLjthqDsgqyUjAzrsoTsi5zsu6zrn6yUjAzrsoTsp4Dri4jsubSU
+h5R0lFKUfZQoaCZoTWgnTmgoaCloL05oMIloHH2UjAxfdmFsdWVfaW5kZXiUfZQoaE5LAGhPSwFo
+UEsCdYwIX3BhbGV0dGWUjCJPcmFuZ2Uud2lkZ2V0cy51dGlscy5jb2xvcnBhbGV0dGVzlIwWTGlt
+aXRlZERpc2NyZXRlUGFsZXR0ZZSTlCmBlH2UKIwEbmFtZZSMBmN1c3RvbZSMDWZyaWVuZGx5X25h
+bWWUaF+MCGNhdGVnb3J5lIwGQ3VzdG9tlIwHcGFsZXR0ZZSMFm51bXB5Ll9jb3JlLm11bHRpYXJy
+YXmUjAxfcmVjb25zdHJ1Y3SUk5SMBW51bXB5lIwHbmRhcnJheZSTlEsAhZRDAWKUh5RSlChLAUsD
+SwOGlGhnjAVkdHlwZZSTlIwCdTGUiYiHlFKUKEsDjAF8lE5OTkr/////Sv////9LAHSUYolDCUa+
++u1GL6ryK5R0lGKMCW5hbl9jb2xvcpRLgEuAS4CHlIwFZmxhZ3OUaFmMDVBhbGV0dGUuRmxhZ3OU
+k5RLBIWUUpR1YowHX2NvbG9yc5RoZmhpSwCFlGhrh5RSlChLAUsDSwOGlGhziUMJRr767UYvqvIr
+lHSUYnVihZSMBl9tZXRhc5RoH2gdjA5TdHJpbmdWYXJpYWJsZZSTlE6MDOq0gOy4oeuqqOuRoJSH
+lFKUfZQoaCZoimgnTmgoaCloL05oMIloHH2UdWKFlIwJY2xhc3NfdmFylGhTjAlhbm9ueW1vdXOU
+iXVidWJhdS4=
+</properties>
+		<properties node_id="5" format="pickle">gASVlAMAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
+bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsCjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
+bmeUSwCMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
+eZROjBJzaHVmZmxlX3N0cmF0aWZpZWSUiIwIdXNlX3JvcGWUiYwLc2NvcmVfdGFibGWUfZSMEHNo
+b3dfc2NvcmVfaGludHOUfZQojAZNb2RlbF+UiIwGVHJhaW5flImMBVRlc3RflImMAkNBlIiMF1By
+ZWNpc2lvblJlY2FsbEZTdXBwb3J0lIiMC1RhcmdldFNjb3JllIiMCVByZWNpc2lvbpSIjAZSZWNh
+bGyUiIwCRjGUiIwDQVVDlIiMB0xvZ0xvc3OUiYwLU3BlY2lmaWNpdHmUiYwXTWF0dGhld3NDb3Jy
+Q29lZmZpY2llbnSUiIwDTVNFlIiMBFJNU0WUiIwDTUFFlIiMBE1BUEWUiIwFU01BUEWUiIwCUjKU
+iIwGQ1ZSTVNFlImMD0NsdXN0ZXJpbmdTY29yZZSIjApTaWxob3VldHRllIiMF0FkanVzdGVkTXV0
+dWFsSW5mb1Njb3JllIh1c4wLX192ZXJzaW9uX1+USwSMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9y
+YW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMD2NsYXNz
+X3NlbGVjdGlvbpSMIShOb25lLCBzaG93IGF2ZXJhZ2Ugb3ZlciBjbGFzc2VzKZRK/////4aUjAxm
+b2xkX2ZlYXR1cmWUTkr+////hpSMFWZvbGRfZmVhdHVyZV9zZWxlY3RlZJSJSv7///+GlGgMfZRo
+J0sEdYwKYXR0cmlidXRlc5QojBPqvYPrsJvsuajquLjsnbQoY20plEsChpSME+q9g+uwm+y5qOuE
+iOu5hChjbSmUSwKGlIwQ6r2D7J6O6ri47J20KGNtKZRLAoaUjBDqvYPsno7rhIjruYQoY20plEsC
+hpR0lIwFbWV0YXOUjAzqtIDsuKHrqqjrkaCUSwOGlIWUjApjbGFzc192YXJzlIwM67aT6r2D7ZKI
+7KKFlEsBhpSFlHViYXUu
+</properties>
+		<properties node_id="6" format="pickle">gASVeQEAAAAAAAB9lCiMEmFwcGVuZF9wcmVkaWN0aW9uc5SIjBRhcHBlbmRfcHJvYmFiaWxpdGll
+c5SJjAphdXRvY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZlZFdpZGdldEdlb21l
+dHJ5lE6MEHNlbGVjdGVkX2xlYXJuZXKUjAdjb3B5cmVnlIwOX3JlY29uc3RydWN0b3KUk5SMCGJ1
+aWx0aW5zlIwEbGlzdJSTlGgMKYeUUpRLAGGMEXNlbGVjdGVkX3F1YW50aXR5lEsAjAtfX3ZlcnNp
+b25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdzlIwHQ29u
+dGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwJc2VsZWN0aW9ulI+UaBBLAXWMB2NsYXNzZXOUjAns
+hLjthqDsgqyUjAzrsoTsi5zsu6zrn6yUjAzrsoTsp4Dri4jsubSUh5R1YmF1Lg==
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

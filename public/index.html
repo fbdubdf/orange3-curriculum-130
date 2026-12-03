@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오렌지3(Orange3) 130차시 수업 자료</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f28c28'/%3E%3Ccircle cx='32' cy='35' r='16' fill='%23fff'/%3E%3Cpath d='M32 19c2-6 8-8 12-7-2 5-7 8-12 7z' fill='%233a7d2c'/%3E%3C/svg%3E">
+  <meta name="description" content="2022 개정 교육과정 정보·데이터 과학·인공지능 기초 성취기준에 맞춘 오렌지3(Orange 3.40) 실제 실행 캡처 및 130차시 수업 자료실">
+  <link rel="stylesheet" href="./vendor/kit.min.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script src="./vendor/motion.js?v=4" defer></script>
+  <script src="./data/curriculum_130_bundle.js?v=4" defer></script>
+  <script src="./app.js?v=4" defer></script>
+</head>
+<body data-view-mode="teacher">
+  <a class="k-skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- 상단 사이트 바 -->
+  <header class="site-lh">
+    <div class="site-lh__inner">
+      <a class="site-mark" href="./">오렌지3<span>130차시 수업 자료</span></a>
+    </div>
+    <!-- 수업 자료 상위 탭 분리: [직접 만든 사이트(시나브로)] vs [오렌지3(Orange3) 130차시] -->
+    <div class="learn-track-bar" role="navigation" aria-label="수업 자료실 갈래 선택">
+      <div class="learn-track-bar__inner">
+        <a class="track-tab is-active" href="./" aria-current="page">
+          <span class="track-tab__title">오렌지3(Orange3) 수업 자료</span>
+          <span class="track-tab__meta">2022 개정 정보·데이터 과학·인공지능 기초 · 130차시</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- web-design-kit 공식 .k-app 뼈대 (.k-sidebar + .k-topbar + .k-main) -->
+  <div class="k-app o3-app">
+    <aside class="k-sidebar o3-sidebar" aria-label="130차시 목차">
+      <a class="k-brand" href="#lesson-1" id="brandHomeBtn">
+        <svg class="k-brand__mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#D95F00"/><rect x="132" y="120" width="56" height="272" rx="18" fill="#FFF8F0"/><rect x="324" y="120" width="56" height="272" rx="18" fill="#FFF8F0"/><path d="M188 256 H244 L268 228 L292 284 L324 256" fill="none" stroke="#FFF8F0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="380" cy="120" r="30" fill="#2B1A0E"/><circle cx="380" cy="120" r="12" fill="#FFC56B"/></svg>
+        오렌지3 · 130차시
+      </a>
+
+      <div class="k-card k-card--flat o3-progress-card">
+        <div class="k-cluster k-cluster--between">
+          <span class="k-eyebrow">이수 진도</span>
+          <span class="k-meta" id="progressCountText">0 / 130차시</span>
+        </div>
+        <div class="k-progress" role="img" aria-label="수업 이수율"><span id="progressBarFill" style="--k-value: 0%"></span></div>
+      </div>
+
+      <!-- 과목 선택 탭 (.k-tabs 공식 규격) -->
+      <div class="k-tabs o3-subj-tabs" role="tablist" aria-label="과목 선택" id="subjectTabList">
+        <button role="tab" type="button" aria-selected="true" data-subject="all">전체 <span class="k-count">130</span></button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-subject="info">정보 <span class="k-count">32</span></button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-subject="ds">데이터 <span class="k-count">48</span></button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-subject="ai">AI기초 <span class="k-count">50</span></button>
+      </div>
+
+      <div class="k-field o3-filter-field">
+        <label class="k-sr-only" for="topicSelect">핵심 학습 영역</label>
+        <select id="topicSelect">
+          <option value="all">모든 핵심 학습 영역</option>
+          <option value="탐색적 데이터 분석(EDA)">탐색적 데이터 분석(EDA)</option>
+          <option value="데이터 전처리">데이터 수집·통합·전처리</option>
+          <option value="기계학습 기초">기계학습 기초·원리·평가</option>
+          <option value="지도학습(분류)">지도학습 — 분류(Classification)</option>
+          <option value="지도학습(회귀)">지도학습 — 회귀(Regression)</option>
+          <option value="비지도학습(군집화)">비지도학습 — 군집화(Clustering)</option>
+          <option value="비지도학습(차원축소)">비지도학습 — 차원축소(PCA·t-SNE)</option>
+          <option value="연관규칙 분석">연관규칙(장바구니) 분석</option>
+          <option value="인공신경망·XAI">인공신경망(MLP) · 설명가능 AI</option>
+          <option value="융합 프로젝트">사회문제 · SDGs 프로젝트</option>
+        </select>
+      </div>
+
+      <div class="o3-lesson-list" id="lessonList"></div>
+    </aside>
+
+    <div>
+      <!-- web-design-kit 공식 .k-topbar -->
+      <header class="k-topbar">
+        <button class="k-icon-btn k-nav-toggle" type="button" data-sidebar-toggle aria-expanded="false" aria-label="차시 목록 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <label class="k-search">
+          <span class="k-sr-only">차시 및 성취기준 검색</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="차시, 성취기준(12인기02), 위젯 검색" autocomplete="off">
+        </label>
+
+        <div class="k-segmented o3-mode-seg" role="radiogroup" aria-label="수업 보기 방식">
+          <label><input type="radio" name="view-mode" value="teacher" checked><span>교사용</span></label>
+          <label><input type="radio" name="view-mode" value="student"><span>학생용</span></label>
+          <label><input type="radio" name="view-mode" value="slide"><span>투사</span></label>
+        </div>
+
+        <button class="k-btn k-btn--ghost k-btn--sm" type="button" data-dialog-open="labs-dialog">실습 파일(.ows)</button>
+        <button class="k-btn k-btn--ghost k-btn--sm" type="button" data-dialog-open="widgets-dialog">위젯 사전</button>
+        <button class="k-icon-btn" type="button" data-theme-toggle aria-label="어두운 화면으로 바꾸기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="k-btn k-btn--quiet k-btn--sm" type="button" id="printLessonBtn">인쇄</button>
+      </header>
+
+      <main class="k-main o3-main" id="main">
+        <!-- 상단 커리큘럼 요약 섹션 -->
+        <section class="k-card k-card--soft o3-overview" id="overviewBanner">
+          <div class="k-cluster k-cluster--between" style="align-items: start">
+            <div class="k-stack k-stack--xs">
+              <span class="k-eyebrow">2022 개정 교육과정 · Orange 3.40 실제 화면 캡처 수록</span>
+              <h1 class="o3-hero-heading"><mark class="hl">오렌지3로 실습하는 데이터 분석과 기계학습</mark> 130차시</h1>
+              <p class="o3-hero-desc">고등학교 <strong>정보(32차시) · 데이터 과학(48차시) · 인공지능 기초(50차시)</strong> 성취기준에 맞춰 실제 오렌지3 프로그램을 돌리며 찍은 캡처 57장과 한국어 데이터셋(<code>.csv</code>·<code>.tab</code>), 워크플로(<code>.ows</code>)를 차시별로 정리했습니다.</p>
+            </div>
+            <button class="k-btn k-btn--ghost k-btn--sm" type="button" id="toggleOverviewBtn">요약 접기</button>
+          </div>
+
+          <div class="k-grid o3-track-cards" style="--k-grid-min: 15rem; --k-grid-gap: var(--k-space-s)">
+            <button type="button" class="k-card k-card--interactive o3-track-btn" data-jump-subject="info">
+              <span class="k-badge k-badge--accent">1~32차시 · 32차시</span>
+              <strong>고등학교 정보</strong>
+              <span class="k-muted">[12정02·04] 빅데이터 시각화 입문, 지도·비지도학습 비교 실험, 사회문제 해결</span>
+            </button>
+            <button type="button" class="k-card k-card--interactive o3-track-btn" data-jump-subject="ds">
+              <span class="k-badge k-badge--success">33~80차시 · 48차시</span>
+              <strong>고등학교 데이터 과학</strong>
+              <span class="k-muted">[12데과01~04] 데이터 병합, 결측·이상치·정규화, 다변량 EDA, 회귀·군집·연관규칙</span>
+            </button>
+            <button type="button" class="k-card k-card--interactive o3-track-btn" data-jump-subject="ai">
+              <span class="k-badge k-badge--info">81~130차시 · 50차시</span>
+              <strong>고등학교 인공지능 기초</strong>
+              <span class="k-muted">[12인기01~04] 핵심 속성 추출, 4대 분류기·교차검증·ROC, PCA·t-SNE, 신경망·XAI</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 차시 본문 렌더링 영역 -->
+        <div id="lessonDetail"></div>
+
+        <!-- 하단 푸터 -->
+        <footer class="o3-footer">
+          <p>이 자료실의 오렌지3 워크플로와 데이터셋은 고등학교 정보·데이터 과학·인공지능 기초 수업을 위해 실제 Orange 3.40.0에서 실행·검증해 구성했습니다.</p>
+          <p class="k-meta">코드 MIT · 수업 자료 CC BY-NC-SA 4.0 · 만든 사람 소개 <a href="https://cmhong95.com/">cmhong95.com</a></p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- 12대 실습 패키지 대화상자 (.k-dialog 공식 규격) -->
+  <div class="k-dialog-backdrop" id="labs-dialog" hidden>
+    <div class="k-dialog o3-wide-dialog" role="dialog" aria-modal="true" aria-labelledby="labs-dlg-title">
+      <div class="k-dialog__head">
+        <h2 id="labs-dlg-title">12대 실전 오렌지3 워크플로(.ows) · 한국어 데이터셋</h2>
+        <button class="k-icon-btn" type="button" data-dialog-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="k-dialog__body" id="labsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 위젯 사전 대화상자 -->
+  <div class="k-dialog-backdrop" id="widgets-dialog" hidden>
+    <div class="k-dialog o3-wide-dialog" role="dialog" aria-modal="true" aria-labelledby="widgets-dlg-title">
+      <div class="k-dialog__head">
+        <h2 id="widgets-dlg-title">수업에 자주 쓰는 오렌지3 위젯 사전</h2>
+        <button class="k-icon-btn" type="button" data-dialog-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="k-dialog__body" id="widgetsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 캡처 원본 확대 대화상자 -->
+  <div class="k-dialog-backdrop" id="zoom-dialog" hidden>
+    <div class="k-dialog o3-zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="k-dialog__head">
+        <h2 id="lightboxTitle">오렌지3 실행 화면 크게 보기</h2>
+        <button class="k-icon-btn" type="button" data-dialog-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="k-dialog__body" style="text-align:center">
+        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="오렌지3 실행 캡처 원본" class="o3-zoom-img">
+        <p id="lightboxDesc" class="k-muted" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
