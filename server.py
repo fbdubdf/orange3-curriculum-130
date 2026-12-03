@@ -92,7 +92,11 @@ class OrangeLearnHandler(SimpleHTTPRequestHandler):
             return
 
         if norm.startswith("/workflows/") and norm.endswith(".ows"):
-            fpath = os.path.join(PUBLIC_DIR, norm.lstrip("/").replace("/", os.sep))
+            fpath = os.path.realpath(os.path.join(PUBLIC_DIR, norm.lstrip("/").replace("/", os.sep)))
+            wf_root = os.path.realpath(os.path.join(PUBLIC_DIR, "workflows")) + os.sep
+            if not fpath.startswith(wf_root):
+                self.send_error(404)
+                return
             if os.path.isfile(fpath):
                 with open(fpath, "rb") as f:
                     data = f.read()
